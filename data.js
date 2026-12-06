@@ -626,5 +626,234 @@ window.SITE = {
     }
    ]
   }
- ]
+ ],
+ "shop": {
+  "note": "",
+  "photos": [
+   {
+    "id": "amarillo",
+    "title": "Amarillo",
+    "place": "",
+    "w": 1800,
+    "h": 1440,
+    "sizes": [
+     {
+      "cm": "40 × 32 cm",
+      "edition": 15,
+      "sold": 0,
+      "price": 80
+     },
+     {
+      "cm": "70 × 56 cm",
+      "edition": 5,
+      "sold": 0,
+      "price": 180
+     }
+    ]
+   },
+   {
+    "id": "rojo",
+    "title": "Rojo",
+    "place": "Madrid",
+    "w": 1800,
+    "h": 1013,
+    "sizes": [
+     {
+      "cm": "40 × 22 cm",
+      "edition": 15,
+      "sold": 0,
+      "price": 80
+     },
+     {
+      "cm": "70 × 39 cm",
+      "edition": 5,
+      "sold": 0,
+      "price": 180
+     }
+    ]
+   },
+   {
+    "id": "toldo",
+    "title": "Toldo",
+    "place": "Lisboa",
+    "w": 1012,
+    "h": 1800,
+    "sizes": [
+     {
+      "cm": "22 × 40 cm",
+      "edition": 15,
+      "sold": 0,
+      "price": 80
+     },
+     {
+      "cm": "39 × 70 cm",
+      "edition": 5,
+      "sold": 0,
+      "price": 180
+     }
+    ]
+   },
+   {
+    "id": "tulipan",
+    "title": "Tulipán",
+    "place": "",
+    "w": 1350,
+    "h": 1800,
+    "sizes": [
+     {
+      "cm": "30 × 40 cm",
+      "edition": 15,
+      "sold": 0,
+      "price": 80
+     },
+     {
+      "cm": "52 × 70 cm",
+      "edition": 5,
+      "sold": 0,
+      "price": 180
+     }
+    ]
+   },
+   {
+    "id": "arbol",
+    "title": "Árbol",
+    "place": "",
+    "w": 1350,
+    "h": 1800,
+    "sizes": [
+     {
+      "cm": "30 × 40 cm",
+      "edition": 15,
+      "sold": 0,
+      "price": 80
+     },
+     {
+      "cm": "52 × 70 cm",
+      "edition": 5,
+      "sold": 0,
+      "price": 180
+     }
+    ]
+   },
+   {
+    "id": "farolas",
+    "title": "Farolas",
+    "place": "",
+    "w": 1800,
+    "h": 1013,
+    "sizes": [
+     {
+      "cm": "40 × 22 cm",
+      "edition": 15,
+      "sold": 0,
+      "price": 80
+     },
+     {
+      "cm": "70 × 39 cm",
+      "edition": 5,
+      "sold": 0,
+      "price": 180
+     }
+    ]
+   }
+  ],
+  "prints": [
+   {
+    "id": "1994",
+    "title": "1994",
+    "w": 1600,
+    "h": 1600,
+    "sizes": [
+     {
+      "cm": "A4",
+      "price": 25
+     },
+     {
+      "cm": "A3",
+      "price": 40
+     }
+    ]
+   },
+   {
+    "id": "bonsai",
+    "title": "Bonsái",
+    "w": 792,
+    "h": 1224,
+    "sizes": [
+     {
+      "cm": "A4",
+      "price": 25
+     },
+     {
+      "cm": "A3",
+      "price": 40
+     }
+    ]
+   },
+   {
+    "id": "dia",
+    "title": "Día",
+    "w": 1138,
+    "h": 1600,
+    "sizes": [
+     {
+      "cm": "A4",
+      "price": 25
+     },
+     {
+      "cm": "A3",
+      "price": 40
+     }
+    ]
+   },
+   {
+    "id": "noche",
+    "title": "Noche",
+    "w": 1151,
+    "h": 1600,
+    "sizes": [
+     {
+      "cm": "A4",
+      "price": 25
+     },
+     {
+      "cm": "A3",
+      "price": 40
+     }
+    ]
+   },
+   {
+    "id": "ovni",
+    "title": "Ovni",
+    "w": 1132,
+    "h": 1600,
+    "sizes": [
+     {
+      "cm": "A4",
+      "price": 25
+     },
+     {
+      "cm": "A3",
+      "price": 40
+     }
+    ]
+   },
+   {
+    "id": "optica",
+    "title": "Óptica",
+    "w": 1600,
+    "h": 1600,
+    "sizes": [
+     {
+      "cm": "A4",
+      "price": 25
+     },
+     {
+      "cm": "A3",
+      "price": 40
+     }
+    ]
+   }
+  ]
+ }
 };

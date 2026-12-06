@@ -60,6 +60,34 @@
   .info dt{color:var(--mute)}
   .info dd a{border-bottom:1px solid currentColor}
 
+
+  /* Shop */
+  .shop{padding:clamp(16px,5vh,60px) var(--pad) 40px}
+  .shop h2{font-size:13px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;margin:0 0 4px}
+  .shop .lead{color:var(--mute);margin-bottom:22px}
+  .shop .lead+.cards{margin-bottom:clamp(48px,9vh,96px)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.6vw,40px) clamp(14px,2vw,28px)}
+  .card .ph{aspect-ratio:1;background:#f3f2f0;display:flex;align-items:center;justify-content:center;padding:9%;transition:background .25s}
+  .card:hover .ph{background:#ecebe8}
+  .card img{max-width:100%;max-height:100%;width:auto;height:auto;box-shadow:0 1px 6px rgba(0,0,0,.12)}
+  .card p{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+  .card .pr{color:var(--mute)}
+  .item{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:clamp(24px,4vw,64px);padding:clamp(12px,3vh,40px) var(--pad) 60px;align-items:start}
+  .item .pics{display:flex;flex-direction:column;gap:var(--gap)}
+  .item .pics img{width:auto;max-width:100%;height:auto;max-height:calc(100dvh - 150px);object-fit:contain;background:#f3f2f0}
+  .item .txt{position:sticky;top:24px}
+  .item .back{color:var(--mute);display:inline-block;margin-bottom:26px}
+  .item h1{font-size:22px;font-weight:400;letter-spacing:.02em}
+  .item .place{color:var(--mute);margin-bottom:24px}
+  .sizes{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+  .sizes button{display:flex;justify-content:space-between;gap:12px;border:1px solid #ddd;padding:12px 14px;font-size:13px}
+  .sizes button small{color:var(--mute);font-size:12px}
+  .sizes button.on{border-color:var(--ink)}
+  .sizes button[disabled]{opacity:.4;cursor:default}
+  .buy{display:block;text-align:center;background:var(--ink);color:#fff;padding:14px;letter-spacing:.04em}
+  .spec{margin-top:26px;color:#555;display:flex;flex-direction:column;gap:6px}
+  .spec .mute{color:var(--mute);font-size:12px}
+
   footer{display:flex;justify-content:space-between;align-items:center;padding:28px var(--pad);color:var(--mute);font-size:12px}
   body.hero footer{display:none}
   footer .ig{display:block;width:20px;height:20px;color:var(--ink)}
@@ -79,6 +107,9 @@
     body.menu nav{display:flex}
     body.menu #burger{position:relative;z-index:7;color:#111}
     #lb img{max-width:100vw}
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .item{grid-template-columns:1fr}
+    .item .txt{position:static}
   }
 </style>
 </head>
@@ -103,7 +134,7 @@
 
   $("site-name").textContent = S.name;
   $("foot").textContent = S.name + " © " + new Date().getFullYear();
-  $("nav").innerHTML = S.series.filter(s => s.items.length).map(s => `<a href="#${esc(s.id)}" data-id="${esc(s.id)}">${esc(s.title)}</a>`).join("") + `<a href="#info" data-id="info">Info</a>`;
+  $("nav").innerHTML = S.series.filter(s => s.items.length).map(s => `<a href="#${esc(s.id)}" data-id="${esc(s.id)}">${esc(s.title)}</a>`).join("") + (S.shop ? `<a href="#shop" data-id="shop">Shop</a>` : "") + `<a href="#info" data-id="info">Info</a>`;
   const ig = (S.contact || {}).instagram;
   if (ig) $("ig").innerHTML = `<a class="ig" href="https://instagram.com/${esc(ig)}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="20" height="20"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>`;
   $("burger").onclick = () => document.body.classList.toggle("menu");
@@ -145,6 +176,54 @@
     $("main").innerHTML = `<section class="info">${(S.about || []).map(p => `<p>${esc(p)}</p>`).join("")}<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></section>`;
   }
 
+
+  const eur = n => n + " €";
+  const left = z => z.edition ? z.edition - (z.sold || 0) : null;
+  function shopList() {
+    const sh = S.shop, card = (it, pre) => {
+      const min = Math.min(...it.sizes.map(z => z.price));
+      return `<a class="card" href="#shop/${pre}${esc(it.id)}"><div class="ph"><img src="shop/${pre}${esc(it.id)}-t.jpg" alt="${esc(it.title)}" loading="lazy"></div><p><span>${esc(it.title)}</span><span class="pr">desde ${eur(min)}</span></p></a>`;
+    };
+    $("main").innerHTML = `<section class="shop">
+      <h2>Fotografía</h2><p class="lead">Copias firmadas y numeradas, en edición limitada.</p>
+      <div class="cards">${sh.photos.map(it => card(it, "")).join("")}</div>
+      ${sh.prints.length ? `<h2>Láminas</h2><p class="lead">Ilustraciones impresas en papel mate.</p><div class="cards">${sh.prints.map(it => card(it, "l-")).join("")}</div>` : ""}
+    </section>`;
+  }
+  function shopItem(key) {
+    const isPrint = key.startsWith("l-"), id = isPrint ? key.slice(2) : key;
+    const it = (isPrint ? S.shop.prints : S.shop.photos).find(x => x.id === id);
+    if (!it) return shopList();
+    const base = "shop/" + (isPrint ? "l-" : "") + it.id;
+    const avail = it.sizes.map(z => left(z) === null || left(z) > 0);
+    let sel = avail.lastIndexOf(true); if (sel < 0) sel = 0;
+    const row = (z, i) => {
+      const l = left(z), ed = l === null ? "" : (l > 0 ? `edición de ${z.edition}${z.sold ? ` · quedan ${l}` : ""}` : "agotada");
+      return `<button data-i="${i}" ${avail[i] ? "" : "disabled"}><span>${esc(z.cm)}${ed ? `<br><small>${ed}</small>` : ""}</span><span>${eur(z.price)}</span></button>`;
+    };
+    $("main").innerHTML = `<section class="item">
+      <div class="pics"><img src="${base}.jpg" alt="${esc(it.title)}"><img src="${base}-mockup.jpg" alt="${esc(it.title)} en una pared" loading="lazy"></div>
+      <div class="txt"><a class="back" href="#shop">← Shop</a>
+        <h1>${esc(it.title)}</h1><p class="place">${esc(it.place || (isPrint ? "Lámina" : ""))}&nbsp;</p>
+        <div class="sizes">${it.sizes.map(row).join("")}</div>
+        <a class="buy" id="buy">Pedir por correo</a>
+        <div class="spec">${isPrint
+          ? `<span>Impresión en papel mate de 200 g.</span><span>Se envía en sobre rígido, sin marco.</span>`
+          : `<span>Tintas pigmentadas sobre papel de algodón, con borde blanco.</span><span>Firmada y numerada a mano, con certificado de autenticidad.</span><span>Se imprime al pedirla y se envía enrollada en tubo, sin marco, en 7 a 10 días.</span>`}
+          <span class="mute">La imagen en la pared es una simulación con marco y paspartú.</span></div>
+      </div></section>`;
+    const btns = [...$("main").querySelectorAll(".sizes button")];
+    const upd = () => {
+      btns.forEach((b, i) => b.classList.toggle("on", i === sel));
+      const z = it.sizes[sel], ed = z.edition ? `, edición de ${z.edition}` : "";
+      const body = `Hola, Juan:\n\nMe interesa ${isPrint ? "la lámina" : "la copia de"} «${it.title}» en ${z.cm}${ed} (${eur(z.price)}).\n\nNombre:\nDirección de envío:\n`;
+      $("buy").href = `mailto:${S.contact.email}?subject=${encodeURIComponent("Pedido: " + it.title + " · " + z.cm)}&body=${encodeURIComponent(body)}`;
+    };
+    btns.forEach(b => b.onclick = () => { if (!b.disabled) { sel = +b.dataset.i; upd(); } });
+    upd();
+    document.title = it.title + " — Shop — " + S.name;
+  }
+
   function openLb(i) { idx = (i + list.length) % list.length; $("lb-img").src = (big() ? "img/" : "m/") + list[idx].src; $("lb-c").textContent = (idx + 1) + " / " + list.length; $("lb").classList.add("on"); new Image().src = (big() ? "img/" : "m/") + list[(idx + 1) % list.length].src; }
   const closeLb = () => $("lb").classList.remove("on");
   $("lb-x").onclick = closeLb; $("lb-p").onclick = () => openLb(idx - 1); $("lb-n").onclick = () => openLb(idx + 1);
@@ -159,8 +238,10 @@
     const h = decodeURIComponent(location.hash.slice(1));
     if (byId[h]) { gallery(byId[h]); document.title = byId[h].title + " — " + S.name; }
     else if (h === "info") { info(); document.title = "Info — " + S.name; }
+    else if (S.shop && h === "shop") { shopList(); document.title = "Shop — " + S.name; }
+    else if (S.shop && h.startsWith("shop/")) shopItem(h.slice(5));
     else { home(); document.title = S.name + " — Fotografía"; }
-    document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.dataset.id === h));
+    document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.dataset.id === h.split("/")[0]));
     scrollTo(0, 0);
   }
   addEventListener("hashchange", route);
