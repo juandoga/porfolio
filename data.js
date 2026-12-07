@@ -694,20 +694,20 @@ window.SITE = {
     ]
    },
    {
-    "id": "tulipan",
-    "title": "Tulipán",
-    "place": "",
-    "w": 1350,
-    "h": 1800,
+    "id": "muro",
+    "title": "Muro",
+    "place": "San Sebastián",
+    "w": 1800,
+    "h": 1013,
     "sizes": [
      {
-      "cm": "30 × 40 cm",
+      "cm": "40 × 22 cm",
       "edition": 15,
       "sold": 0,
       "price": 80
      },
      {
-      "cm": "52 × 70 cm",
+      "cm": "70 × 39 cm",
       "edition": 5,
       "sold": 0,
       "price": 180
@@ -718,17 +718,17 @@ window.SITE = {
     "id": "arbol",
     "title": "Árbol",
     "place": "",
-    "w": 1350,
+    "w": 1800,
     "h": 1800,
     "sizes": [
      {
-      "cm": "30 × 40 cm",
+      "cm": "40 × 40 cm",
       "edition": 15,
       "sold": 0,
       "price": 80
      },
      {
-      "cm": "52 × 70 cm",
+      "cm": "70 × 70 cm",
       "edition": 5,
       "sold": 0,
       "price": 180
@@ -775,22 +775,6 @@ window.SITE = {
     ]
    },
    {
-    "id": "bonsai",
-    "title": "Bonsái",
-    "w": 792,
-    "h": 1224,
-    "sizes": [
-     {
-      "cm": "A4",
-      "price": 25
-     },
-     {
-      "cm": "A3",
-      "price": 40
-     }
-    ]
-   },
-   {
     "id": "dia",
     "title": "Día",
     "w": 1140,
@@ -810,22 +794,6 @@ window.SITE = {
     "id": "noche",
     "title": "Noche",
     "w": 1142,
-    "h": 1600,
-    "sizes": [
-     {
-      "cm": "A4",
-      "price": 25
-     },
-     {
-      "cm": "A3",
-      "price": 40
-     }
-    ]
-   },
-   {
-    "id": "ovni",
-    "title": "Ovni",
-    "w": 1132,
     "h": 1600,
     "sizes": [
      {
