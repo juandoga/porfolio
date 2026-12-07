@@ -759,9 +759,9 @@ window.SITE = {
   ],
   "prints": [
    {
-    "id": "1994",
-    "title": "1994",
-    "w": 1600,
+    "id": "doors",
+    "title": "Doors",
+    "w": 1131,
     "h": 1600,
     "sizes": [
      {
@@ -793,7 +793,7 @@ window.SITE = {
    {
     "id": "dia",
     "title": "Día",
-    "w": 1138,
+    "w": 1140,
     "h": 1600,
     "sizes": [
      {
@@ -809,7 +809,7 @@ window.SITE = {
    {
     "id": "noche",
     "title": "Noche",
-    "w": 1151,
+    "w": 1142,
     "h": 1600,
     "sizes": [
      {
@@ -826,22 +826,6 @@ window.SITE = {
     "id": "ovni",
     "title": "Ovni",
     "w": 1132,
-    "h": 1600,
-    "sizes": [
-     {
-      "cm": "A4",
-      "price": 25
-     },
-     {
-      "cm": "A3",
-      "price": 40
-     }
-    ]
-   },
-   {
-    "id": "optica",
-    "title": "Óptica",
-    "w": 1600,
     "h": 1600,
     "sizes": [
      {
