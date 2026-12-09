@@ -1,7 +1,11 @@
 // Datos del porfolio. Lo más cómodo es editarlos desde la página de gestión: /porfolio/admin/
 window.SITE = {
  "name": "Juan Domenech",
- "about": [],
+ "about": [
+  "Juan Domenech fotografía la calle y los lugares por los que pasa, atento a las escenas pequeñas que suelen quedar al margen.",
+  "Trabaja en blanco y negro y en color. Le interesa el momento en que el movimiento se detiene y la luz cambia la forma de las cosas.",
+  "Es graduado en Comunicación Audiovisual, ha trabajado más de ocho años en producción para televisión y plataformas y es autor de la novela «Fuente de Espinas»."
+ ],
  "contact": {
   "email": "juan.domenech11@gmail.com",
   "instagram": "jota.domenech",
@@ -807,5 +811,7 @@ window.SITE = {
     ]
    }
   ]
- }
+ },
+ "tagline": "Fotografía · Madrid",
+ "projects": []
 };
